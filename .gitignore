@@ -79,6 +79,9 @@ data/evaluation/predictions_prospectus.json
 # Local virtualenv artifacts that shouldn't count as source
 .pytest_cache/
 
+# Local AI-assistant tooling state, not project source
+.claude/
+
 # Misc
 .DS_Store
 Thumbs.db
