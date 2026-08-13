@@ -1,0 +1,85 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Testing
+.tox/
+.nox/
+.cache/
+.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+*.py,cover
+
+# Logs
+*.log
+logs/
+
+# Synthetic sample input is a regeneratable build artifact (scripts/create_sample_data.py)
+data/input/*.docx
+
+# The real assignment source document contains REAL third-party PII: a
+# genuine scanned PAN card and Aadhaar card (name, government ID numbers,
+# DOB, address, photo, signature of an actual person), plus real promoter/
+# director names and contact details. It is not a required deliverable
+# (the PDF asks for source code, the REDACTED output, README, and eval
+# report — not the raw input) and should not be distributed further than
+# necessary. data/output/ (the redacted results) IS committed deliberately
+# below — only the raw, unredacted source is excluded.
+Red Herring Prospectus.docx
+
+# These carry the same real third-party PII extracted verbatim (names, emails,
+# phone numbers, addresses) from the document above, just in JSON form instead
+# of docx. Excluded for the same reason. evaluation_report_prospectus.json is
+# fine to keep — it's aggregate metrics only, no raw PII.
+data/evaluation/ground_truth_prospectus.json
+data/evaluation/predictions_prospectus.json
+
+# Local virtualenv artifacts that shouldn't count as source
+.pytest_cache/
+
+# Misc
+.DS_Store
+Thumbs.db
+*.bak

@@ -1,0 +1,29 @@
+# ============================================================
+# PII Redaction Tool — Requirements
+# Python 3.11+ (tested on 3.13)
+# ============================================================
+
+# --- Document Processing ---
+python-docx>=1.1.2          # Read/write .docx files (paragraphs, tables, headers, footers)
+
+# --- NLP / NER ---
+spacy>=3.8.0                 # Named-entity recognition for PERSON, ORG, GPE/LOC
+# After install, run: python -m spacy download en_core_web_lg
+# (falls back to en_core_web_sm automatically if lg is not installed)
+
+# --- Fake Data Generation ---
+Faker>=26.0.0                # Generate realistic fake PII replacements with seeded RNG
+
+# --- Phone Number Validation ---
+phonenumbers>=8.13.43        # Parse, validate, and format phone numbers (better than raw regex)
+
+# --- Image OCR (for PII embedded in images, e.g. scanned ID cards) ---
+Pillow>=11.0.0                # Image loading + redaction (drawing boxes / building placeholders)
+pytesseract>=0.3.13           # Wrapper around the Tesseract OCR engine
+# Requires the Tesseract OCR *binary* to be installed separately and on PATH:
+#   winget install --id UB-Mannheim.TesseractOCR -e --silent
+#   (install the Hindi language pack too if source documents mix Hindi/English)
+
+# --- Testing ---
+pytest>=8.3.2                 # Unit testing framework
+pytest-cov>=5.0.0             # Code coverage reporting
