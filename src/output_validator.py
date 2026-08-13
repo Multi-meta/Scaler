@@ -63,11 +63,18 @@ class OutputValidator:
         else:
             result.checks_passed += 1
 
-        # Check 2: Valid DOCX
+        # Check 2: Valid DOCX. Verified via the zip container rather than
+        # docx.Document(), which would materialise a second full document tree
+        # (~185MB on a large file) while the first is still alive and OOM-kill
+        # the 512MB instance. testzip() still catches truncation/corruption.
         result.checks_run += 1
         try:
-            from docx import Document
-            Document(str(output_path))
+            import zipfile
+            with zipfile.ZipFile(output_path) as zf:
+                if zf.testzip() is not None:
+                    raise ValueError("archive contains a corrupt member")
+                if "word/document.xml" not in zf.namelist():
+                    raise ValueError("missing word/document.xml")
             result.checks_passed += 1
         except Exception as exc:
             result.fail(f"Output DOCX could not be opened: {exc}")

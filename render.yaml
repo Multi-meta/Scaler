@@ -9,4 +9,4 @@ services:
       - key: SPACY_MODEL
         value: en_core_web_sm
       - key: FRONTEND_ORIGIN
-        value: http://localhost:3000
+        value: https://scaler-mocha.vercel.app

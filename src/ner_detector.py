@@ -321,7 +321,10 @@ class NERDetector(BaseDetector):
             offsets.append(pos)
             pos += len(line) + 1  # +1 for the '\n' consumed by split
 
-        for doc, offset in zip(self._nlp.pipe(chunks), offsets):
+        # batch_size caps how many Doc objects spaCy buffers at once. The default
+        # (1000) peaks ~937MB on a large prospectus and OOM-kills the 512MB Render
+        # instance; 25 peaks ~382MB for identical entities and no slowdown.
+        for doc, offset in zip(self._nlp.pipe(chunks, batch_size=25), offsets):
             for ent in doc.ents:
                 yield ent, offset
 

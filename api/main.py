@@ -7,10 +7,13 @@ import shutil
 import tempfile
 from pathlib import Path
 
+from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.background import BackgroundTask
+
+load_dotenv()  # local dev only — Render sets real env vars directly, this is a no-op there
 
 from src.config import Config
 from src.redactor import Redactor
