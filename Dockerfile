@@ -19,8 +19,10 @@ RUN python -m spacy download ${SPACY_MODEL}
 COPY src/ ./src/
 COPY api/ ./api/
 
+# Carry the ARG into the runtime env, otherwise a --build-arg override downloads
+# one model and the app then loads a different one.
 ENV PYTHONUNBUFFERED=1 \
-    SPACY_MODEL=en_core_web_sm
+    SPACY_MODEL=${SPACY_MODEL}
 
 # Render injects $PORT; shell form is required for variable expansion.
 CMD uvicorn api.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1
