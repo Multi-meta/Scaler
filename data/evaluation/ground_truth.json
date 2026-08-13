@@ -1,0 +1,182 @@
+[
+  {
+    "text": "Rashi Patil",
+    "entity_type": "FULL_NAME",
+    "start": 60,
+    "end": 71
+  },
+  {
+    "text": "12/05/1990",
+    "entity_type": "DOB",
+    "start": 87,
+    "end": 97
+  },
+  {
+    "text": "234-56-7890",
+    "entity_type": "SSN",
+    "start": 122,
+    "end": 133
+  },
+  {
+    "text": "rashi.patil@example.com",
+    "entity_type": "EMAIL",
+    "start": 149,
+    "end": 172
+  },
+  {
+    "text": "+91 9876543210",
+    "entity_type": "PHONE",
+    "start": 187,
+    "end": 201
+  },
+  {
+    "text": "(555) 123-4567",
+    "entity_type": "PHONE",
+    "start": 219,
+    "end": 233
+  },
+  {
+    "text": "123 Main Street, Brooklyn, NY 10001",
+    "entity_type": "ADDRESS",
+    "start": 255,
+    "end": 290
+  },
+  {
+    "text": "Rohan Dey",
+    "entity_type": "FULL_NAME",
+    "start": 372,
+    "end": 381
+  },
+  {
+    "text": "ABC Technologies Pvt Ltd",
+    "entity_type": "COMPANY",
+    "start": 391,
+    "end": 415
+  },
+  {
+    "text": "456 Park Avenue, New York, NY 10022",
+    "entity_type": "ADDRESS",
+    "start": 432,
+    "end": 467
+  },
+  {
+    "text": "rohan.dey@abctech.com",
+    "entity_type": "EMAIL",
+    "start": 480,
+    "end": 501
+  },
+  {
+    "text": "+1 212 555 6789",
+    "entity_type": "PHONE",
+    "start": 514,
+    "end": 529
+  },
+  {
+    "text": "4111 1111 1111 1111",
+    "entity_type": "CREDIT_CARD",
+    "start": 631,
+    "end": 650
+  },
+  {
+    "text": "5500 0055 5555 5559",
+    "entity_type": "CREDIT_CARD",
+    "start": 664,
+    "end": 683
+  },
+  {
+    "text": "192.168.1.100",
+    "entity_type": "IP_ADDRESS",
+    "start": 898,
+    "end": 911
+  },
+  {
+    "text": "10.0.0.1",
+    "entity_type": "IP_ADDRESS",
+    "start": 928,
+    "end": 936
+  },
+  {
+    "text": "172.16.0.50",
+    "entity_type": "IP_ADDRESS",
+    "start": 957,
+    "end": 968
+  },
+  {
+    "text": "Priya Sharma",
+    "entity_type": "FULL_NAME",
+    "start": 1002,
+    "end": 1014
+  },
+  {
+    "text": "+91 9123456789",
+    "entity_type": "PHONE",
+    "start": 1043,
+    "end": 1057
+  },
+  {
+    "text": "priya.sharma@gmail.com",
+    "entity_type": "EMAIL",
+    "start": 1065,
+    "end": 1087
+  },
+  {
+    "text": "Arjun Mehta",
+    "entity_type": "FULL_NAME",
+    "start": 1100,
+    "end": 1111
+  },
+  {
+    "text": "+91 9988776655",
+    "entity_type": "PHONE",
+    "start": 1140,
+    "end": 1154
+  },
+  {
+    "text": "789 Oak Road, Mumbai, Maharashtra 400001",
+    "entity_type": "ADDRESS",
+    "start": 1164,
+    "end": 1204
+  },
+  {
+    "text": "12 May 1990",
+    "entity_type": "DOB",
+    "start": 1248,
+    "end": 1259
+  },
+  {
+    "text": "12/05/1990",
+    "entity_type": "DOB",
+    "start": 87,
+    "end": 97
+  },
+  {
+    "text": "XYZ Solutions Inc.",
+    "entity_type": "COMPANY",
+    "start": 1408,
+    "end": 1426
+  },
+  {
+    "text": "Michael Johnson",
+    "entity_type": "FULL_NAME",
+    "start": 1474,
+    "end": 1489
+  },
+  {
+    "text": "michael.johnson@xyz-solutions.com",
+    "entity_type": "EMAIL",
+    "start": 1509,
+    "end": 1542
+  },
+  {
+    "text": "rashi.patil@example.com",
+    "entity_type": "EMAIL",
+    "start": 149,
+    "end": 172
+  },
+  {
+    "text": "+91 9876543210",
+    "entity_type": "PHONE",
+    "start": 187,
+    "end": 201
+  }
+]

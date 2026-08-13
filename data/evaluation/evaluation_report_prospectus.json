@@ -1,0 +1,64 @@
+{
+  "match_mode": "overlap",
+  "per_type": {
+    "ADDRESS": {
+      "entity_type": "ADDRESS",
+      "TP": 1,
+      "FP": 8,
+      "FN": 2,
+      "Precision": 0.1111,
+      "Recall": 0.3333,
+      "F1": 0.1667,
+      "EntityAccuracy": 0.0909
+    },
+    "FULL_NAME": {
+      "entity_type": "FULL_NAME",
+      "TP": 7,
+      "FP": 7,
+      "FN": 4,
+      "Precision": 0.5,
+      "Recall": 0.6364,
+      "F1": 0.56,
+      "EntityAccuracy": 0.3889
+    },
+    "EMAIL": {
+      "entity_type": "EMAIL",
+      "TP": 4,
+      "FP": 2,
+      "FN": 0,
+      "Precision": 0.6667,
+      "Recall": 1.0,
+      "F1": 0.8,
+      "EntityAccuracy": 0.6667
+    },
+    "COMPANY": {
+      "entity_type": "COMPANY",
+      "TP": 19,
+      "FP": 15,
+      "FN": 3,
+      "Precision": 0.5588,
+      "Recall": 0.8636,
+      "F1": 0.6786,
+      "EntityAccuracy": 0.5135
+    },
+    "PHONE": {
+      "entity_type": "PHONE",
+      "TP": 4,
+      "FP": 2,
+      "FN": 0,
+      "Precision": 0.6667,
+      "Recall": 1.0,
+      "F1": 0.8,
+      "EntityAccuracy": 0.6667
+    }
+  },
+  "overall": {
+    "TP": 35,
+    "FP": 34,
+    "FN": 9,
+    "Precision": 0.5072,
+    "Recall": 0.7955,
+    "F1": 0.6195,
+    "EntityAccuracy": 0.4487
+  }
+}

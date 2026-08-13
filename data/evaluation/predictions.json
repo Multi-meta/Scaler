@@ -1,0 +1,292 @@
+[
+  {
+    "entity_type": "DOB",
+    "original_text": "12/05/1990",
+    "start": 87,
+    "end": 97,
+    "confidence": 0.92,
+    "source": "regex",
+    "replacement": "26/04/1947",
+    "normalized_value": "12/05/1990"
+  },
+  {
+    "entity_type": "SSN",
+    "original_text": "234-56-7890",
+    "start": 122,
+    "end": 133,
+    "confidence": 0.98,
+    "source": "regex",
+    "replacement": "655-15-0410",
+    "normalized_value": "234-56-7890"
+  },
+  {
+    "entity_type": "EMAIL",
+    "original_text": "rashi.patil@example.com",
+    "start": 149,
+    "end": 172,
+    "confidence": 0.99,
+    "source": "regex",
+    "replacement": "yash.taylor@demo.com",
+    "normalized_value": "rashi.patil@example.com"
+  },
+  {
+    "entity_type": "PHONE",
+    "original_text": "+91 9876543210",
+    "start": 187,
+    "end": 201,
+    "confidence": 0.85,
+    "source": "regex",
+    "replacement": "+91 78024 39256",
+    "normalized_value": "+919876543210"
+  },
+  {
+    "entity_type": "PHONE",
+    "original_text": "(555) 123-4567",
+    "start": 219,
+    "end": 233,
+    "confidence": 0.85,
+    "source": "regex",
+    "replacement": "(342)-954-2679",
+    "normalized_value": "+445551234567"
+  },
+  {
+    "entity_type": "ADDRESS",
+    "original_text": "123 Main Street, Brooklyn, NY 10001",
+    "start": 255,
+    "end": 290,
+    "confidence": 0.7,
+    "source": "ner",
+    "replacement": "600 Jeffery Parkways, New Jamesside, MT 29394",
+    "normalized_value": "123 main street, brooklyn, ny 10001"
+  },
+  {
+    "entity_type": "COMPANY",
+    "original_text": "Department: Engineering",
+    "start": 339,
+    "end": 362,
+    "confidence": 0.78,
+    "source": "ner",
+    "replacement": "Mall, Ahuja and Dutta",
+    "normalized_value": "department: engineering"
+  },
+  {
+    "entity_type": "FULL_NAME",
+    "original_text": "Rohan Dey",
+    "start": 372,
+    "end": 381,
+    "confidence": 0.82,
+    "source": "ner",
+    "replacement": "Harini Dugal",
+    "normalized_value": "rohan dey"
+  },
+  {
+    "entity_type": "COMPANY",
+    "original_text": "ABC Technologies Pvt Ltd",
+    "start": 391,
+    "end": 415,
+    "confidence": 0.78,
+    "source": "ner",
+    "replacement": "Garcia-James Pvt Ltd",
+    "normalized_value": "abc technologies pvt ltd"
+  },
+  {
+    "entity_type": "ADDRESS",
+    "original_text": "456 Park Avenue, New York, NY 10022",
+    "start": 432,
+    "end": 467,
+    "confidence": 0.7,
+    "source": "ner",
+    "replacement": "H.No. 781, Brar Marg, Tadipatri 931034",
+    "normalized_value": "456 park avenue, new york, ny 10022"
+  },
+  {
+    "entity_type": "EMAIL",
+    "original_text": "rohan.dey@abctech.com",
+    "start": 480,
+    "end": 501,
+    "confidence": 0.99,
+    "source": "regex",
+    "replacement": "melissa.james@sample.com",
+    "normalized_value": "rohan.dey@abctech.com"
+  },
+  {
+    "entity_type": "CREDIT_CARD",
+    "original_text": "4111 1111 1111 1111",
+    "start": 631,
+    "end": 650,
+    "confidence": 0.95,
+    "source": "regex",
+    "replacement": "4012 8888 8888 1881",
+    "normalized_value": "4111111111111111"
+  },
+  {
+    "entity_type": "CREDIT_CARD",
+    "original_text": "5500 0055 5555 5559",
+    "start": 664,
+    "end": 683,
+    "confidence": 0.95,
+    "source": "regex",
+    "replacement": "4222222222222",
+    "normalized_value": "5500005555555559"
+  },
+  {
+    "entity_type": "IP_ADDRESS",
+    "original_text": "192.168.1.100",
+    "start": 898,
+    "end": 911,
+    "confidence": 0.99,
+    "source": "regex",
+    "replacement": "192.168.119.130",
+    "normalized_value": "192.168.1.100"
+  },
+  {
+    "entity_type": "IP_ADDRESS",
+    "original_text": "10.0.0.1",
+    "start": 928,
+    "end": 936,
+    "confidence": 0.99,
+    "source": "regex",
+    "replacement": "10.13.101.184",
+    "normalized_value": "10.0.0.1"
+  },
+  {
+    "entity_type": "IP_ADDRESS",
+    "original_text": "172.16.0.50",
+    "start": 957,
+    "end": 968,
+    "confidence": 0.99,
+    "source": "regex",
+    "replacement": "10.81.216.88",
+    "normalized_value": "172.16.0.50"
+  },
+  {
+    "entity_type": "FULL_NAME",
+    "original_text": "Priya Sharma",
+    "start": 1002,
+    "end": 1014,
+    "confidence": 0.82,
+    "source": "ner",
+    "replacement": "Janya Wood",
+    "normalized_value": "priya sharma"
+  },
+  {
+    "entity_type": "PHONE",
+    "original_text": "+91 9123456789",
+    "start": 1043,
+    "end": 1057,
+    "confidence": 0.85,
+    "source": "regex",
+    "replacement": "+91 82449 22676",
+    "normalized_value": "+919123456789"
+  },
+  {
+    "entity_type": "EMAIL",
+    "original_text": "priya.sharma@gmail.com",
+    "start": 1065,
+    "end": 1087,
+    "confidence": 0.99,
+    "source": "regex",
+    "replacement": "elizabeth.lynch@demo.com",
+    "normalized_value": "priya.sharma@gmail.com"
+  },
+  {
+    "entity_type": "FULL_NAME",
+    "original_text": "Arjun Mehta",
+    "start": 1100,
+    "end": 1111,
+    "confidence": 0.82,
+    "source": "ner",
+    "replacement": "Amanda Martin",
+    "normalized_value": "arjun mehta"
+  },
+  {
+    "entity_type": "PHONE",
+    "original_text": "+91 9988776655",
+    "start": 1140,
+    "end": 1154,
+    "confidence": 0.85,
+    "source": "regex",
+    "replacement": "+91 97770 55082",
+    "normalized_value": "+919988776655"
+  },
+  {
+    "entity_type": "COMPANY",
+    "original_text": "Maharashtra 400001",
+    "start": 1186,
+    "end": 1204,
+    "confidence": 0.78,
+    "source": "ner",
+    "replacement": "Kanda-Nair",
+    "normalized_value": "maharashtra 400001"
+  },
+  {
+    "entity_type": "DOB",
+    "original_text": "12 May 1990",
+    "start": 1248,
+    "end": 1259,
+    "confidence": 0.92,
+    "source": "regex",
+    "replacement": "15 Mar 1961",
+    "normalized_value": "12 may 1990"
+  },
+  {
+    "entity_type": "COMPANY",
+    "original_text": "XYZ Solutions Inc.",
+    "start": 1408,
+    "end": 1426,
+    "confidence": 0.78,
+    "source": "ner",
+    "replacement": "Morales-Jones Inc.",
+    "normalized_value": "xyz solutions inc."
+  },
+  {
+    "entity_type": "FULL_NAME",
+    "original_text": "Michael Johnson",
+    "start": 1474,
+    "end": 1489,
+    "confidence": 0.82,
+    "source": "ner",
+    "replacement": "Simon Randhawa",
+    "normalized_value": "michael johnson"
+  },
+  {
+    "entity_type": "EMAIL",
+    "original_text": "michael.johnson@xyz-solutions.com",
+    "start": 1509,
+    "end": 1542,
+    "confidence": 0.99,
+    "source": "regex",
+    "replacement": "luke.dewan@sample.com",
+    "normalized_value": "michael.johnson@xyz-solutions.com"
+  },
+  {
+    "entity_type": "FULL_NAME",
+    "original_text": "Rashi Patil's",
+    "start": 1623,
+    "end": 1636,
+    "confidence": 0.82,
+    "source": "ner",
+    "replacement": "Julie Sangha",
+    "normalized_value": "rashi patil's"
+  },
+  {
+    "entity_type": "EMAIL",
+    "original_text": "rashi.patil@example.com",
+    "start": 1712,
+    "end": 1735,
+    "confidence": 0.99,
+    "source": "regex",
+    "replacement": "yash.taylor@demo.com",
+    "normalized_value": "rashi.patil@example.com"
+  },
+  {
+    "entity_type": "PHONE",
+    "original_text": "+91 9876543210",
+    "start": 1744,
+    "end": 1758,
+    "confidence": 0.85,
+    "source": "regex",
+    "replacement": "+91 78024 39256",
+    "normalized_value": "+919876543210"
+  }
+]

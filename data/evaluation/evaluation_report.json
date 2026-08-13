@@ -1,0 +1,104 @@
+{
+  "match_mode": "overlap",
+  "per_type": {
+    "FULL_NAME": {
+      "entity_type": "FULL_NAME",
+      "TP": 4,
+      "FP": 1,
+      "FN": 1,
+      "Precision": 0.8,
+      "Recall": 0.8,
+      "F1": 0.8,
+      "EntityAccuracy": 0.6667
+    },
+    "IP_ADDRESS": {
+      "entity_type": "IP_ADDRESS",
+      "TP": 3,
+      "FP": 0,
+      "FN": 0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "EntityAccuracy": 1.0
+    },
+    "SSN": {
+      "entity_type": "SSN",
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "EntityAccuracy": 1.0
+    },
+    "COMPANY": {
+      "entity_type": "COMPANY",
+      "TP": 2,
+      "FP": 2,
+      "FN": 0,
+      "Precision": 0.5,
+      "Recall": 1.0,
+      "F1": 0.6667,
+      "EntityAccuracy": 0.5
+    },
+    "ADDRESS": {
+      "entity_type": "ADDRESS",
+      "TP": 2,
+      "FP": 0,
+      "FN": 1,
+      "Precision": 1.0,
+      "Recall": 0.6667,
+      "F1": 0.8,
+      "EntityAccuracy": 0.6667
+    },
+    "PHONE": {
+      "entity_type": "PHONE",
+      "TP": 4,
+      "FP": 1,
+      "FN": 2,
+      "Precision": 0.8,
+      "Recall": 0.6667,
+      "F1": 0.7273,
+      "EntityAccuracy": 0.5714
+    },
+    "EMAIL": {
+      "entity_type": "EMAIL",
+      "TP": 4,
+      "FP": 1,
+      "FN": 1,
+      "Precision": 0.8,
+      "Recall": 0.8,
+      "F1": 0.8,
+      "EntityAccuracy": 0.6667
+    },
+    "DOB": {
+      "entity_type": "DOB",
+      "TP": 2,
+      "FP": 0,
+      "FN": 1,
+      "Precision": 1.0,
+      "Recall": 0.6667,
+      "F1": 0.8,
+      "EntityAccuracy": 0.6667
+    },
+    "CREDIT_CARD": {
+      "entity_type": "CREDIT_CARD",
+      "TP": 2,
+      "FP": 0,
+      "FN": 0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "EntityAccuracy": 1.0
+    }
+  },
+  "overall": {
+    "TP": 24,
+    "FP": 5,
+    "FN": 6,
+    "Precision": 0.8276,
+    "Recall": 0.8,
+    "F1": 0.8136,
+    "EntityAccuracy": 0.6857
+  }
+}
