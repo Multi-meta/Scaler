@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: pii-redaction-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /healthz
+    envVars:
+      - key: SPACY_MODEL
+        value: en_core_web_sm
+      - key: FRONTEND_ORIGIN
+        value: http://localhost:3000
