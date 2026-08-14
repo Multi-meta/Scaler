@@ -59,7 +59,10 @@ export default function Home() {
         <button
           onClick={handleRedact}
           disabled={!file || isLoading}
-          className="flex h-12 w-full items-center justify-center rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 px-5 text-base font-semibold text-white transition-all duration-300 hover:from-blue-600 hover:to-indigo-700 hover:scale-[1.02] hover:shadow-lg shadow-md disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
+          className="flex h-12 w-full items-center justify-center rounded-full px-5 text-base font-semibold text-white transition-all duration-300 hover:scale-[1.02] hover:shadow-lg shadow-md disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
+          style={{
+            background: "linear-gradient(to right, #3b82f6, #6366f1)",
+          }}
         >
           Redact document
         </button>

@@ -58,7 +58,10 @@ export default function ResultsTable({ result }: ResultsTableProps) {
 
       <button
         onClick={download}
-        className="flex h-11 w-full items-center justify-center rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 px-5 text-sm font-semibold text-white transition-all duration-300 hover:from-blue-600 hover:to-indigo-700 hover:scale-[1.02] shadow-md"
+        className="flex h-11 w-full items-center justify-center rounded-full px-5 text-sm font-semibold text-white transition-all duration-300 hover:scale-[1.02] shadow-md"
+        style={{
+          background: "linear-gradient(to right, #3b82f6, #6366f1)",
+        }}
       >
         Download redacted .docx
       </button>
