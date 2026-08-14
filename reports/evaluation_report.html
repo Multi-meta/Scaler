@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Evaluation Report – PII Redaction Tool</title>
+<style>
+  @media print {
+    body { margin: 20px; }
+    pre { white-space: pre-wrap; word-break: break-all; }
+  }
+  body { font-family: Arial, sans-serif; font-size: 13px; margin: 40px auto; max-width: 900px; color: #222; line-height: 1.7; }
+  h1 { font-size: 24px; color: #1e3a8a; border-bottom: 2px solid #3b82f6; padding-bottom: 8px; }
+  h2 { font-size: 18px; color: #1e40af; margin-top: 32px; border-left: 4px solid #3b82f6; padding-left: 10px; }
+  h3 { font-size: 15px; color: #2563eb; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 12px; }
+  th { background: #1e3a8a; color: white; padding: 8px 10px; text-align: left; }
+  td { border: 1px solid #cbd5e1; padding: 7px 10px; }
+  tr:nth-child(even) td { background: #f1f5f9; }
+  code { background: #f1f5f9; padding: 2px 6px; border-radius: 3px; font-size: 11.5px; font-family: monospace; }
+  pre { background: #f8fafc; border: 1px solid #e2e8f0; padding: 14px; border-radius: 6px; font-size: 11px; overflow-x: auto; }
+  blockquote { border-left: 4px solid #3b82f6; margin: 0; padding-left: 16px; color: #475569; background: #f0f9ff; border-radius: 0 6px 6px 0; padding: 10px 16px; }
+  hr { border: none; border-top: 1px solid #e2e8f0; margin: 28px 0; }
+  a { color: #2563eb; }
+</style>
+</head>
+<body>
+<h1>PII Redaction Tool — Evaluation Report</h1>
+<p><em>Seed: 42 · spaCy model: <code>en_core_web_lg</code> · OCR engine: Tesseract 5.4 (English)</em></p>
+<p>This report covers two runs:</p>
+<ol>
+<li><strong>The real assignment document</strong> (<code>Red Herring Prospectus.docx</code>) — the primary deliverable.</li>
+<li><strong>A synthetic sample document</strong> (<code>data/input/input.docx</code>) — a controlled regression fixture with exhaustive, unambiguous ground truth, used to sanity-check the pipeline end-to-end.</li>
+</ol>
+<hr />
+<h2>1. The Real Document</h2>
+<h3>1.1 What it actually is</h3>
+<p><code>Red Herring Prospectus.docx</code> is a real SEBI-style Red Herring Prospectus for an IPO — company <strong>KSH International Limited</strong>, lead managers <strong>Nuvama Wealth Management</strong> and <strong>ICICI Securities</strong>, registrar <strong>MUFG Intime</strong>. It is <strong>not</strong> a small synthetic sample:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size</td>
+<td>1.8 MB</td>
+</tr>
+<tr>
+<td>Extracted text</td>
+<td>~330,000 characters / ~47,000 words (roughly 150–250 printed pages)</td>
+</tr>
+<tr>
+<td>Tables</td>
+<td>76 (109 of ~878 rows use merged cells)</td>
+</tr>
+<tr>
+<td>Sections</td>
+<td>85 (each with its own header/footer)</td>
+</tr>
+<tr>
+<td>Embedded images</td>
+<td>8 (3 unique logos, 2 scanned government ID cards)</td>
+</tr>
+</tbody>
+</table>
+<h3>1.2 Images: PAN and Aadhaar cards</h3>
+<p>Two of the eight embedded images are <strong>scanned Indian government ID cards</strong> — a PAN (tax ID) card and an Aadhaar (national ID) card — containing names, dates of birth, government ID numbers, photographs, signatures, and addresses. This is not a hypothetical edge case: it is real, high-severity PII that a text-only pipeline would silently leave untouched, so an OCR-based image pipeline was built specifically for this document (see <code>src/ocr_detector.py</code>, <code>src/image_redactor.py</code>, <code>src/docx_image_patcher.py</code>).</p>
+<p><strong>Results:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Image</th>
+<th>OCR text extracted</th>
+<th>Classification</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>image1.*</code> (KSH logo, 2 formats)</td>
+<td>0–2 chars</td>
+<td>Not PII</td>
+<td>Left untouched</td>
+</tr>
+<tr>
+<td><code>image2.*</code> (KSH logo, 2 formats)</td>
+<td>0–10 chars</td>
+<td>Not PII</td>
+<td>Left untouched</td>
+</tr>
+<tr>
+<td><code>image3.*</code> (MUFG logo, 2 formats)</td>
+<td>17–18 chars</td>
+<td>Not PII</td>
+<td>Left untouched</td>
+</tr>
+<tr>
+<td><code>image4.png</code> (PAN card)</td>
+<td>647 chars — PAN number, DOB, name</td>
+<td><strong>PII detected</strong></td>
+<td>Replaced with redaction placeholder</td>
+</tr>
+<tr>
+<td><code>image5.png</code> (Aadhaar card)</td>
+<td>269 chars — Aadhaar number, DOB, name, address</td>
+<td><strong>PII detected</strong></td>
+<td>Replaced with redaction placeholder</td>
+</tr>
+</tbody>
+</table>
+<p><strong>6 of 6 non-PII images correctly left untouched. 2 of 2 PII-bearing images correctly redacted.</strong> Verified by direct byte comparison (logos byte-identical between input and output; ID card images replaced) and visual inspection of the extracted placeholder image.</p>
+<p><strong>Design choice — whole-image blackout (default), with an opt-in selective mode.</strong> The default replaces the entire image with a placeholder naming the document type (<code>REDACTED / PAN CARD</code>, <code>REDACTED / AADHAAR CARD</code>), derived from the PII types detected in it — the contents are guaranteed gone while the reader still knows what was attached.</p>
+<p>A <code>selective</code> mode (<code>--image-redaction selective</code>) that keeps the card visible and covers only the PII regions was built and tested against these two cards. It is <strong>opt-in and explicitly not leak-proof</strong>, for reasons established by direct measurement rather than caution:</p>
+<table>
+<thead>
+<tr>
+<th>Failure mode</th>
+<th>Evidence from these cards</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bilingual duplication</td>
+<td>Name, father's name and address are printed in Devanagari <em>and</em> English; English-only OCR leaves the Hindi copies fully readable</td>
+</tr>
+<tr>
+<td>OCR mis-segmentation</td>
+<td>Devanagari "मेराज" was read as Latin <code>'Ron'</code> in a 595×399 box — too large to redact, unsafe to discard</td>
+</tr>
+<tr>
+<td>Garbled digits</td>
+<td>Real Aadhaar <code>2943 6593 3461</code> OCRs as <code>...3464</code>, so pattern-match-then-cover silently misses it (hence default-deny)</td>
+</tr>
+<tr>
+<td>Photo/QR localisation</td>
+<td>Generic complexity detection merged photo + QR + text into one blob over two-thirds of the card via the card's border lines</td>
+</tr>
+</tbody>
+</table>
+<p>Selective mode includes a safety net (if detections cover &gt;60% of the image it falls back to blackout) and requires human review. For unattended redaction of scanned government IDs, blackout is the correct default — which is what the shipped deliverable uses.</p>
+<p><strong>Why plain English OCR was sufficient despite the cards being bilingual (Hindi/English):</strong> every field that matters for detection — name, DOB, PAN/Aadhaar number, address — is printed in English on both cards. Spot-checking OCR output against the known card contents before relying on this design confirmed reliable extraction of <code>NBWPS1951N</code>, <code>06/05/2000</code>, <code>VISHAL SINGH</code>, <code>2943 6593 3461</code>, <code>12/12/1988</code>, <code>MERAJ KHAN</code>, and the Aadhaar address.</p>
+<h3>1.3 Text: detection scale and evaluation methodology</h3>
+<p>Running the full pipeline on the complete document detected:</p>
+<table>
+<thead>
+<tr>
+<th>PII Type</th>
+<th style="text-align: right;">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>COMPANY</td>
+<td style="text-align: right;">795</td>
+</tr>
+<tr>
+<td>FULL_NAME</td>
+<td style="text-align: right;">240</td>
+</tr>
+<tr>
+<td>ADDRESS</td>
+<td style="text-align: right;">90</td>
+</tr>
+<tr>
+<td>EMAIL</td>
+<td style="text-align: right;">52</td>
+</tr>
+<tr>
+<td>PHONE</td>
+<td style="text-align: right;">37</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td style="text-align: right;"><strong>1,214</strong></td>
+</tr>
+</tbody>
+</table>
+<p>SSN, CREDIT_CARD, DOB, IP_ADDRESS, PAN, and AADHAAR all return <strong>zero</strong> hits in the body text — confirmed deliberately, not a detector failure: those categories exist in this document only inside the two ID card images (§1.2), never as plain text. A prospectus doesn't print promoters' SSNs or card numbers in running prose.</p>
+<p><strong>Why precision cannot be honestly computed against the full 1,214 detections.</strong> At ~47,000 words, hand-annotating the entire document was not feasible within the time budget. Ground truth (<code>data/evaluation/ground_truth_prospectus.json</code>) instead covers <strong>three representative sections actually read and verified by hand</strong> (~9,000 characters total): the "General Information" cover contact block, the Registrar/Book Running Lead Manager contact section, and the Promoter Selling Shareholders block. Comparing all 1,214 document-wide predictions against this partial ground truth is statistically invalid — any correct detection outside the three annotated windows has no matching ground-truth entry and would be counted as a false positive even when it's right. Recall against a sample is valid ("of what's really in the sample, did we find it"); precision is not, unless the comparison is restricted to the annotated regions.</p>
+<p><code>scripts/evaluate_prospectus.py</code> implements this restriction: both predictions and ground truth are filtered to the three annotated character ranges before scoring, using the same <code>Evaluator</code> class used everywhere else in the project.</p>
+<h3>1.4 Results (region-restricted, the valid numbers)</h3>
+<p>44 ground-truth entries, 69 predictions fall within the three annotated regions.</p>
+<table>
+<thead>
+<tr>
+<th>PII Type</th>
+<th style="text-align: right;">TP</th>
+<th style="text-align: right;">FP</th>
+<th style="text-align: right;">FN</th>
+<th style="text-align: right;">Precision</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">F1</th>
+<th style="text-align: right;">Entity Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADDRESS</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.111</td>
+<td style="text-align: right;">0.333</td>
+<td style="text-align: right;">0.167</td>
+<td style="text-align: right;">0.091</td>
+</tr>
+<tr>
+<td>COMPANY</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.559</td>
+<td style="text-align: right;">0.864</td>
+<td style="text-align: right;">0.679</td>
+<td style="text-align: right;">0.514</td>
+</tr>
+<tr>
+<td>EMAIL</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.667</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.800</td>
+<td style="text-align: right;">0.667</td>
+</tr>
+<tr>
+<td>FULL_NAME</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.500</td>
+<td style="text-align: right;">0.636</td>
+<td style="text-align: right;">0.560</td>
+<td style="text-align: right;">0.389</td>
+</tr>
+<tr>
+<td>PHONE</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.667</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.800</td>
+<td style="text-align: right;">0.667</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Overall: Precision 0.507, Recall 0.795, F1 0.619, Entity Accuracy 0.449.</strong></p>
+<p><em>Accuracy note:</em> as with the synthetic-sample report below, standard (TP+TN)/(all) accuracy is not meaningful for span detection — true negatives (characters correctly left alone) vastly outnumber everything else in a 47,000-word document, making that number trivially &gt;99.9% regardless of quality. Entity Accuracy (Jaccard: TP/(TP+FP+FN)) is reported instead because it penalizes both false positives and false negatives.</p>
+<h3>1.5 Why ADDRESS precision is the weakest category — a real, diagnosed limitation</h3>
+<p>Inspecting the 8 ADDRESS false positives directly (not guessing) showed 6 of them are <code>Village Birdewadi</code>, <code>Pune</code> (×2), <code>Maharashtra</code>, <code>India</code>, <code>Baner</code> — every one a <strong>genuine, correct</strong> location fragment. The ground truth annotated the full registered-office address as one long span (<code>"11/3, 11/4 and 11/5, Village Birdewadi, Chakan Taluka - Khed, Pune – 410 501, Maharashtra, India"</code>), matching how a human reads "the address" as one unit. spaCy's GPE tagging instead correctly identifies each place-name component <em>separately</em>. Since the evaluator matches each ground-truth span to only one prediction, the additional correct fragments are counted as false positives beyond the first match. This is a genuine, previously-documented limitation (spaCy detects city/country names but not whole postal addresses as a unit — see README) surfacing exactly as expected, not a new bug, and not something to hide by loosening the ground truth to make the number look better.</p>
+<h3>1.6 Company-name precision improvement (the main Phase 4 fix)</h3>
+<p>Before precision gating, an <em>ungated</em> run against the same document produced <strong>2,281 COMPANY detections</strong> — the majority false positives on legal defined-terms and generic nouns unique to prospectus drafting (<code>"the SEBI ICDR Regulations"</code>, <code>"our Promoter Group"</code>, <code>"Offer"</code>, <code>"Board"</code>, regulator acronyms like <code>SEBI</code>/<code>BSE</code>/<code>NSE</code>). After adding:
+- a stop-list of generic nouns/regulator acronyms found by direct inspection of the false positives,
+- a "defined-term back-reference" gate (<code>"the X"</code> / <code>"our X"</code> phrasing — legal drafting convention, not how real company names are referred to in prose),
+- a legal-citation gate for the address heuristic (<code>"Section 32 of the Companies Act"</code> was being caught by the address pattern),
+- per-paragraph NER chunking (fixing cross-paragraph span bleed, e.g. a heading merging with the sentence below it into one false ORG span),</p>
+<p>COMPANY detections dropped to <strong>795</strong> document-wide (65% reduction) while region-restricted recall for COMPANY stayed high (0.864). See <code>src/ner_detector.py</code> module docstring above <code>_GENERIC_NOUN_STOPWORDS</code> for the full list and reasoning, and <code>tests/test_precision_gates.py</code> for regression coverage of each specific fix.</p>
+<h3>1.7 Structural bugs found and fixed on this document specifically</h3>
+<p>Running against a real, large, table-heavy, multi-section document surfaced bugs invisible on the small synthetic sample:</p>
+<table>
+<thead>
+<tr>
+<th>Bug</th>
+<th>Impact</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Merged table cells duplicated in <code>full_text</code></td>
+<td>109 of ~878 table rows use merged cells; <code>python-docx</code>'s <code>Row.cells</code> returns the same cell once per spanned grid column, inflating extracted text by ~26% and risking double-replacement corruption of the same run</td>
+<td>Deduplicate by underlying <code>&lt;w:tc&gt;</code> element identity per row (<code>document_processor.py</code>)</td>
+</tr>
+<tr>
+<td>Multi-section header/footer always resolved to section 0</td>
+<td>This document has 85 sections; <code>_get_run</code> unconditionally returned the <em>first</em> section's header/footer regardless of which section a segment came from</td>
+<td>Track and use the actual <code>section_index</code> per segment</td>
+</tr>
+<tr>
+<td>Cross-paragraph NER span bleed</td>
+<td>A single <code>\n</code> between paragraphs wasn't a strong enough boundary for spaCy; entity spans (and their replacements) could merge a heading with the following sentence</td>
+<td>Run NER per-paragraph via <code>nlp.pipe()</code>, offsetting spans back to global coordinates</td>
+</tr>
+</tbody>
+</table>
+<p>The merged-cell and span-bleed bugs had real, measurable impact on this document; the header/footer bug turned out to have zero practical impact here (all 85 sections have empty headers/footers in this particular file) but was still worth fixing since it's clearly wrong and cheap to correct. All three have regression tests (<code>tests/test_document_structure.py</code>, <code>tests/test_precision_gates.py</code>).</p>
+<hr />
+<h2>2. Synthetic Sample (<code>data/input/input.docx</code>)</h2>
+<p>A small, hand-designed document covering all 9 required PII types with exhaustive, unambiguous ground truth (30 entries) — a controlled fixture, not a substitute for §1's real-document evaluation.</p>
+<table>
+<thead>
+<tr>
+<th>PII Type</th>
+<th style="text-align: right;">TP</th>
+<th style="text-align: right;">FP</th>
+<th style="text-align: right;">FN</th>
+<th style="text-align: right;">Precision</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">F1</th>
+<th style="text-align: right;">Entity Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADDRESS</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.667</td>
+<td style="text-align: right;">0.800</td>
+<td style="text-align: right;">0.667</td>
+</tr>
+<tr>
+<td>COMPANY</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.500</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.667</td>
+<td style="text-align: right;">0.500</td>
+</tr>
+<tr>
+<td>CREDIT_CARD</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td>DOB</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.667</td>
+<td style="text-align: right;">0.800</td>
+<td style="text-align: right;">0.667</td>
+</tr>
+<tr>
+<td>EMAIL</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.800</td>
+<td style="text-align: right;">0.800</td>
+<td style="text-align: right;">0.800</td>
+<td style="text-align: right;">0.667</td>
+</tr>
+<tr>
+<td>FULL_NAME</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.800</td>
+<td style="text-align: right;">0.800</td>
+<td style="text-align: right;">0.800</td>
+<td style="text-align: right;">0.667</td>
+</tr>
+<tr>
+<td>IP_ADDRESS</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td>PHONE</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.800</td>
+<td style="text-align: right;">0.667</td>
+<td style="text-align: right;">0.727</td>
+<td style="text-align: right;">0.571</td>
+</tr>
+<tr>
+<td>SSN</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Overall: Precision 0.828, Recall 0.800, F1 0.814, Entity Accuracy 0.686.</strong></p>
+<p><em>(Before the Phase 4/5 fixes, this same document scored Precision 0.632 / Recall 0.800 / F1 0.706 — the precision gates measurably improved quality on a document independent of the one they were tuned against, evidence they generalize rather than overfit to the real document's specific vocabulary.)</em></p>
+<p>Reproduce with:</p>
+<pre><code class="language-bash">python scripts/run_evaluation.py
+</code></pre>
+<hr />
+<h2>3. Evaluation Methodology (applies to both runs)</h2>
+<ul>
+<li><strong>Match mode: overlap.</strong> A prediction is a true positive if it has the same type and its span overlaps a ground-truth span at all — not necessarily identical boundaries. A predicted <code>[100:111]</code> for a name vs. ground truth <code>[100:112]</code> (one trailing space) is the same correctly-identified PII; strict boundary matching would unfairly penalize that. Exact matching is also implemented (<code>--match-mode exact</code>) for stricter boundary evaluation.</li>
+<li><strong>Metrics:</strong> Precision = TP/(TP+FP), Recall = TP/(TP+FN), F1 = harmonic mean, Entity Accuracy = TP/(TP+FP+FN) (Jaccard index). Standard accuracy — (TP+TN)/all — is not reported as a headline number because true negatives (correctly-unflagged characters) vastly outnumber everything else in any real document, making it trivially &gt;99% for almost any detector and uninformative about quality.</li>
+<li><strong>Ground truth provenance:</strong> manually read and annotated by a human reviewing the actual source text, never generated from the tool's own output (which would make evaluation circular). Every offset-based entry is programmatically verified to round-trip against the extracted <code>full_text</code> before being trusted.</li>
+<li><strong>Precision/recall philosophy:</strong> this tool is deliberately recall-biased — missing real PII is a privacy failure; over-redacting is corrected by a human reviewer glancing at the output. Every design choice that trades precision for recall (or vice versa) is called out explicitly rather than left implicit — see README "Tradeoffs".</li>
+</ul>
+<hr />
+<h2>4. Known Limitations (honest, not hidden)</h2>
+<ul>
+<li><strong>Address fragmentation</strong> (§1.5): multi-part addresses are detected as separate correct location fragments rather than one merged span — a real precision cost under strict per-span evaluation, not a hallucination problem.</li>
+<li><strong>Recall is not 100% on repeated names:</strong> the same name is sometimes tagged in some sentence contexts and missed in others (confirmed directly: "Sarthak Malvadkar" was correctly detected and redacted at 4 of 5 occurrences in the document, missed at 1). Standard spaCy NER recall limitation, not a pipeline bug.</li>
+<li><strong>Non-English / Indian place names are harder for the English NER model:</strong> e.g. "Ahmednagar", "Kanjurmarg" are sometimes mistagged as FULL_NAME rather than ADDRESS.</li>
+<li><strong>ORG/PERSON boundary confusion on slash-separated lists:</strong> e.g. <code>"Lokesh Shah/ Soumavo Sarkar"</code> (two person names) was tagged as a single COMPANY span — a known spaCy limitation on unusual punctuation-separated name lists.</li>
+<li><strong>Body text has zero SSN/credit-card/DOB/IP/PAN/Aadhaar</strong> in this specific document by nature of what a prospectus contains in prose — not a detector gap. All of those categories are correctly found only in the two embedded ID card images.</li>
+<li><strong>Policy call, stated explicitly (not hidden):</strong> a Red Herring Prospectus is a statutory disclosure document that legally must name real promoters, directors, and their addresses. This tool redacts them anyway, uniformly with every other PII category, rather than building a "public figure" exemption — a conservative, recall-biased choice, not an oversight. See README "Tradeoffs" for the full reasoning.</li>
+</ul>
+</body>
+</html>
