@@ -50,10 +50,10 @@ export default function FileDropzone({ file, onFileSelected, disabled }: FileDro
         }}
         className={`flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-10 text-center transition-colors ${
           disabled
-            ? "cursor-not-allowed border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900"
+            ? "cursor-not-allowed border-slate-200 bg-white/50 backdrop-blur-md"
             : isDragging
-              ? "cursor-pointer border-zinc-950 bg-zinc-100 dark:border-zinc-50 dark:bg-zinc-900"
-              : "cursor-pointer border-zinc-300 hover:border-zinc-400 dark:border-zinc-700 dark:hover:border-zinc-600"
+              ? "cursor-pointer border-indigo-400 bg-indigo-50/80 backdrop-blur-md shadow-md scale-[1.02]"
+              : "cursor-pointer border-slate-300/60 bg-white/80 backdrop-blur-md shadow-sm hover:shadow-md hover:border-indigo-300 hover:bg-white"
         }`}
       >
         <input
@@ -66,17 +66,17 @@ export default function FileDropzone({ file, onFileSelected, disabled }: FileDro
         />
         {file ? (
           <>
-            <p className="font-medium text-black dark:text-zinc-50">{file.name}</p>
+            <p className="font-semibold text-slate-800">{file.name}</p>
             <p className="text-sm text-zinc-500">{(file.size / 1024).toFixed(0)} KB &middot; click or drop to replace</p>
           </>
         ) : (
           <>
-            <p className="font-medium text-black dark:text-zinc-50">Drop a .docx file here, or click to browse</p>
+            <p className="font-medium text-slate-700">Drop a .docx file here, or click to browse</p>
             <p className="text-sm text-zinc-500">Max 10 MB</p>
           </>
         )}
       </div>
-      {error && <p className="mt-2 text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
     </div>
   );
 }

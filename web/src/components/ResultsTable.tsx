@@ -32,33 +32,33 @@ export default function ResultsTable({ result }: ResultsTableProps) {
   }
 
   return (
-    <div className="flex flex-col gap-4 rounded-xl border border-zinc-200 p-5 dark:border-zinc-800">
+    <div className="flex flex-col gap-4 rounded-xl border border-white/60 bg-white/60 backdrop-blur-md p-5 shadow-sm transition-all hover:shadow-md">
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b border-zinc-200 text-left text-zinc-500 dark:border-zinc-800">
+          <tr className="border-b border-slate-200/60 text-left text-slate-500">
             <th className="py-1 font-medium">PII type</th>
             <th className="py-1 text-right font-medium">Count</th>
           </tr>
         </thead>
         <tbody>
           {entries.map(([type, count]) => (
-            <tr key={type} className="border-b border-zinc-100 last:border-0 dark:border-zinc-900">
-              <td className="py-1.5 text-black dark:text-zinc-50">{LABELS[type] ?? type}</td>
-              <td className="py-1.5 text-right text-black dark:text-zinc-50">{count}</td>
+            <tr key={type} className="border-b border-slate-100 last:border-0 hover:bg-white/40 transition-colors">
+              <td className="py-2 text-slate-800">{LABELS[type] ?? type}</td>
+              <td className="py-2 text-right text-slate-800 font-medium">{count}</td>
             </tr>
           ))}
         </tbody>
         <tfoot>
-          <tr className="border-t border-zinc-200 font-medium dark:border-zinc-800">
-            <td className="py-1.5 text-black dark:text-zinc-50">Total</td>
-            <td className="py-1.5 text-right text-black dark:text-zinc-50">{total}</td>
+          <tr className="border-t border-slate-200 font-semibold">
+            <td className="py-3 text-slate-800">Total</td>
+            <td className="py-3 text-right text-slate-800">{total}</td>
           </tr>
         </tfoot>
       </table>
 
       <button
         onClick={download}
-        className="flex h-11 w-full items-center justify-center rounded-full bg-foreground px-5 text-sm font-medium text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc]"
+        className="flex h-11 w-full items-center justify-center rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 px-5 text-sm font-semibold text-white transition-all duration-300 hover:from-blue-600 hover:to-indigo-700 hover:scale-[1.02] shadow-md"
       >
         Download redacted .docx
       </button>

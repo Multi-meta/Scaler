@@ -40,13 +40,13 @@ export default function Home() {
   const isLoading = status === "loading";
 
   return (
-    <div className="flex flex-col flex-1 items-center bg-zinc-50 font-sans dark:bg-black">
+    <div className="flex flex-col flex-1 items-center font-sans min-h-screen bg-transparent">
       <main className="flex w-full max-w-xl flex-col gap-6 px-6 py-16">
         <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-black dark:text-zinc-50">
+          <h1 className="text-3xl font-bold tracking-tight text-slate-800 drop-shadow-sm">
             PII Redaction
           </h1>
-          <p className="text-sm text-zinc-500">
+          <p className="text-sm text-slate-600 leading-relaxed">
             Upload a .docx file. PII is replaced with realistic fake data before you get it back
             — no document text ever leaves the server unredacted.
           </p>
@@ -59,7 +59,7 @@ export default function Home() {
         <button
           onClick={handleRedact}
           disabled={!file || isLoading}
-          className="flex h-12 w-full items-center justify-center rounded-full bg-foreground px-5 text-base font-medium text-background transition-colors hover:bg-[#383838] disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-[#ccc]"
+          className="flex h-12 w-full items-center justify-center rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 px-5 text-base font-semibold text-white transition-all duration-300 hover:from-blue-600 hover:to-indigo-700 hover:scale-[1.02] hover:shadow-lg shadow-md disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
         >
           Redact document
         </button>
@@ -67,7 +67,7 @@ export default function Home() {
         {isLoading && <ProgressState />}
 
         {error && (
-          <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
+          <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700 border border-red-200">
             {error}
           </p>
         )}

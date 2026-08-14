@@ -157,7 +157,8 @@ class DocumentProcessor:
             section_index: int = -1,
         ) -> None:
             nonlocal pos
-            for run_idx, run in enumerate(para.runs):
+            runs = [Run(r, para) for r in para._element.xpath('.//w:r')]
+            for run_idx, run in enumerate(runs):
                 run_text = run.text
                 if not run_text:
                     continue
@@ -348,23 +349,27 @@ class DocumentProcessor:
         try:
             if seg.location_type == "body":
                 para = self._doc.paragraphs[seg.paragraph_index]
-                return para.runs[seg.run_index]
+                runs = [Run(r, para) for r in para._element.xpath('.//w:r')]
+                return runs[seg.run_index]
 
             elif seg.location_type == "table":
                 table = self._doc.tables[seg.table_index]
                 cell = table.cell(seg.row_index, seg.col_index)
                 para = cell.paragraphs[seg.paragraph_index]
-                return para.runs[seg.run_index]
+                runs = [Run(r, para) for r in para._element.xpath('.//w:r')]
+                return runs[seg.run_index]
 
             elif seg.location_type == "header":
                 section = self._doc.sections[seg.section_index]
                 para = section.header.paragraphs[seg.header_footer_para_index]
-                return para.runs[seg.run_index]
+                runs = [Run(r, para) for r in para._element.xpath('.//w:r')]
+                return runs[seg.run_index]
 
             elif seg.location_type == "footer":
                 section = self._doc.sections[seg.section_index]
                 para = section.footer.paragraphs[seg.header_footer_para_index]
-                return para.runs[seg.run_index]
+                runs = [Run(r, para) for r in para._element.xpath('.//w:r')]
+                return runs[seg.run_index]
 
         except (IndexError, AttributeError) as exc:
             logger.warning("Could not retrieve run for segment: %s", exc)
