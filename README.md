@@ -12,6 +12,54 @@ A hybrid regex + NER + OCR pipeline that detects and replaces personally identif
 
 ---
 
+## ⚡ Live Demo & Performance Notice
+
+> **Live demo:** [https://scaler-mocha.vercel.app](https://scaler-mocha.vercel.app) — Frontend on Vercel (free tier), API on Render (free tier).
+
+**Please read this before testing the live URL:**
+
+The live deployment runs on **Render's free tier** which provides a shared CPU with ~512 MB RAM. This means:
+
+- **First request after idle:** Render free-tier instances spin down after 15 minutes of inactivity. The very first request will take **~50 seconds** to wake the server up. Subsequent requests are fast.
+- **Large documents with NER + OCR enabled:** Running the spaCy NER model (names, companies, addresses) and Tesseract OCR (for images inside the document) on a large file like the ~2 MB Red Herring Prospectus can take **3–5 minutes** on the free cloud tier — the exact same job completes in **~20 seconds locally** on a modern laptop. This is a cloud infrastructure constraint, not a pipeline performance issue.
+
+**For the best experience, please run locally** (instructions below). On a local machine, even the full NER + OCR pipeline on the largest test document finishes in under 30 seconds.
+
+### Running Locally (Recommended)
+
+**Backend (FastAPI):**
+```bash
+# Clone the repo
+git clone https://github.com/Multi-meta/Scaler.git
+cd Scaler
+
+# Create virtualenv and install dependencies
+python -m venv .venv
+.venv\Scripts\activate          # Windows
+# source .venv/bin/activate     # macOS/Linux
+
+pip install -r requirements.txt
+python -m spacy download en_core_web_sm
+
+# Start the API (runs on http://localhost:8000)
+uvicorn api.main:app --reload
+```
+
+**Frontend (Next.js) — in a new terminal:**
+```bash
+cd web
+cp .env.example .env.local
+# Edit .env.local and set: NEXT_PUBLIC_API_URL=http://localhost:8000
+
+npm install
+npm run dev
+# Open http://localhost:3000
+```
+
+Upload any `.docx` file, click **Redact document**, and the redacted copy downloads automatically. ✅
+
+---
+
 ## Table of Contents
 
 1. [Problem Statement](#problem-statement)
